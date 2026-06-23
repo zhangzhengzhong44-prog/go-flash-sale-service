@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupon Seckill Console</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <h1>优惠券秒杀控制台</h1>
+        </div>
+        <form class="api-bar" id="api-form">
+          <label for="api-base">后端地址</label>
+          <div class="api-row">
+            <input id="api-base" name="apiBase" type="url" value="http://localhost:8080" required>
+            <button type="submit" class="icon-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              保存
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <div>
+          <span>API</span>
+          <strong id="api-display">http://localhost:8080</strong>
+        </div>
+        <div>
+          <span>最近活动</span>
+          <strong id="latest-campaign">未创建</strong>
+        </div>
+        <div>
+          <span>最近订单</span>
+          <strong id="latest-order">暂无</strong>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel actions-panel">
+          <div class="panel-heading">
+            <h2>操作</h2>
+          </div>
+
+          <form class="action-card" id="campaign-form">
+            <h3>创建活动</h3>
+            <label>
+              活动名称
+              <input name="name" value="618 coupon" required>
+            </label>
+            <label>
+              库存
+              <input name="stock" type="number" min="1" value="10" required>
+            </label>
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              创建活动
+            </button>
+          </form>
+
+          <form class="action-card" id="preheat-form">
+            <h3>预热库存</h3>
+            <label>
+              活动 ID
+              <input name="campaignId" type="number" min="1" value="1" required>
+            </label>
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              预热
+            </button>
+          </form>
+
+          <form class="action-card accent" id="seckill-form">
+            <h3>抢券</h3>
+            <div class="two-col">
+              <label>
+                活动 ID
+                <input name="campaignId" type="number" min="1" value="1" required>
+              </label>
+              <label>
+                用户 ID
+                <input name="userId" type="number" min="1" value="1001" required>
+              </label>
+            </div>
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V7Z"/><path d="M9 9h.01M15 15h.01M16 8l-8 8"/></svg>
+              立即抢券
+            </button>
+          </form>
+
+          <form class="action-card" id="orders-form">
+            <h3>查询用户订单</h3>
+            <label>
+              用户 ID
+              <input name="userId" type="number" min="1" value="1001" required>
+            </label>
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="7"/></svg>
+              查询
+            </button>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <h2>结果</h2>
+            <button type="button" class="ghost" id="health-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg>
+              健康检查
+            </button>
+          </div>
+          <div class="notice neutral" id="notice">等待操作。先创建活动，再预热库存，然后开始抢券。</div>
+
+          <div class="json-box">
+            <div class="json-title">API 响应</div>
+            <pre id="response-output">{}</pre>
+          </div>
+
+          <div class="orders-head">
+            <h3>订单列表</h3>
+            <span id="orders-count">0 条</span>
+          </div>
+          <div class="orders-list" id="orders-list">
+            <div class="empty">暂无订单</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
